@@ -1,0 +1,22 @@
+{
+  "name": "space-lab-beta",
+  "version": "1.0.0",
+  "description": "A Vite + Three.js educational space exploration app. It combines the strongest visual and interaction concepts from the submitted AI prototypes while keeping scientific claims clearly labelled.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

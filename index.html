@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050914" />
+  <title>SPACE LAB — Cosmic Exploration & Physics Sandbox</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="space-canvas"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>SPACE LAB</strong><small>UNIVERSE EXPLORATION SYSTEM</small></div></div>
+      <div class="top-status"><span class="live-dot"></span><span id="engine-status">ENGINE INITIALISING</span><span class="top-divider"></span><span id="sim-clock">SIM TIME · 00:00:00</span></div>
+      <button class="icon-button" id="help-btn" title="Help">?</button>
+    </header>
+
+    <aside class="left-panel glass">
+      <div class="panel-heading"><div><span class="eyebrow">NAVIGATION</span><h2>Explore space</h2></div><span class="tiny-orbit">◎</span></div>
+      <div class="nav-list">
+        <button class="nav-item active" data-view="solar"><span class="nav-icon">◉</span><span><b>Solar System</b><small>Our planetary neighbourhood</small></span></button>
+        <button class="nav-item" data-view="blackhole"><span class="nav-icon">◌</span><span><b>Black Hole Lab</b><small>Accretion & gravitational lensing</small></span></button>
+        <button class="nav-item" data-view="galaxy"><span class="nav-icon">✧</span><span><b>Galactic View</b><small>Milky Way & nearby galaxies</small></span></button>
+        <button class="nav-item" data-view="deep"><span class="nav-icon">✦</span><span><b>Deep Universe</b><small>Large-scale cosmic structure</small></span></button>
+      </div>
+      <div class="panel-rule"></div>
+      <div class="panel-heading compact"><div><span class="eyebrow">OBJECT DIRECTORY</span><h2>Celestial bodies</h2></div></div>
+      <div class="search-wrap"><span>⌕</span><input id="object-search" type="search" placeholder="Search planets, stars…" /></div>
+      <div id="object-list" class="object-list"></div>
+      <div class="panel-foot"><span class="live-dot"></span> LOCAL SCENE DATA <span class="foot-right">V1.0</span></div>
+    </aside>
+
+    <aside class="right-panel glass">
+      <div class="panel-heading"><div><span class="eyebrow">MISSION CONTROL</span><h2 id="info-title">Earth</h2></div><button class="mini-close" id="clear-selection">×</button></div>
+      <p id="info-subtitle" class="muted">Terrestrial planet · Solar System</p>
+      <div class="object-hero" id="object-hero"><div class="hero-orb earth-orb"></div><div><span class="eyebrow">SELECTED OBJECT</span><strong id="hero-name">EARTH</strong><small id="hero-type">PLANET · 3RD FROM SUN</small></div></div>
+      <div class="stat-grid" id="object-stats">
+        <div class="stat-card"><small>MEAN RADIUS</small><b>6,371 <i>km</i></b></div>
+        <div class="stat-card"><small>MASS</small><b>5.97 × 10²⁴ <i>kg</i></b></div>
+        <div class="stat-card"><small>ORBITAL PERIOD</small><b>365.25 <i>days</i></b></div>
+        <div class="stat-card"><small>MEAN DISTANCE</small><b>1.00 <i>AU</i></b></div>
+      </div>
+      <div class="panel-rule"></div>
+      <div class="section-label">LAB INSTRUMENTS</div>
+      <div class="instrument-row"><div><b>Orbital paths</b><small>Show planetary trajectories</small></div><label class="switch"><input id="toggle-orbits" type="checkbox" checked><span></span></label></div>
+      <div class="instrument-row"><div><b>Object labels</b><small>Identify visible bodies</small></div><label class="switch"><input id="toggle-labels" type="checkbox" checked><span></span></label></div>
+      <div class="instrument-row"><div><b>Star field</b><small>Background star catalogue effect</small></div><label class="switch"><input id="toggle-stars" type="checkbox" checked><span></span></label></div>
+      <div class="panel-rule"></div>
+      <div class="section-label">PHYSICS SANDBOX <span class="tag">MODEL</span></div>
+      <div class="slider-block"><div><label for="gravity-slider">Gravity multiplier</label><b id="gravity-value">1.00×</b></div><input id="gravity-slider" type="range" min="0.1" max="3" step="0.05" value="1"><small>Changes the illustrative sandbox model, not real-world gravity.</small></div>
+      <div class="slider-block"><div><label for="time-slider">Simulation speed</label><b id="time-value">1.0×</b></div><input id="time-slider" type="range" min="0" max="100" step="1" value="10"><small>Visual orbital time scale; not wall-clock cosmic time.</small></div>
+      <button class="outline-button full" id="reset-view">↺ &nbsp; Reset camera & simulation</button>
+    </aside>
+
+    <div class="bottom-left glass telemetry"><div class="telemetry-title"><span class="live-dot"></span> LIVE TELEMETRY</div><div class="telemetry-grid"><div><small>SCENE</small><b id="telemetry-scene">SOLAR SYSTEM</b></div><div><small>VISIBLE BODIES</small><b id="telemetry-bodies">9</b></div><div><small>RENDER MODE</small><b>REALTIME 3D</b></div></div></div>
+    <div class="bottom-center controls-hint"><span>DRAG</span> Rotate <i>·</i> <span>SCROLL</span> Zoom <i>·</i> <span>RIGHT DRAG</span> Pan</div>
+    <div class="bottom-right glass time-widget"><small>SIMULATION CLOCK</small><strong id="year-readout">2026</strong><span id="time-readout">Paused at present epoch</span><button id="pause-btn" class="pause-button">Ⅱ &nbsp; PAUSE</button></div>
+
+    <section class="lab-drawer glass" id="lab-drawer">
+      <div class="drawer-head"><div><span class="eyebrow">EXPERIMENT DECK</span><h2>Space physics laboratory</h2></div><button id="drawer-toggle" class="mini-close">⌄</button></div>
+      <div class="experiment-tabs"><button class="tab active" data-tab="gravity">Gravity</button><button class="tab" data-tab="blackhole">Black hole</button><button class="tab" data-tab="relativity">Relativity</button><button class="tab" data-tab="events">Cosmic timeline</button></div>
+      <div class="tab-content" id="tab-content"></div>
+    </section>
+    <div class="toast" id="toast"></div>
+    <div class="loading-screen" id="loading-screen"><div class="loading-logo">✦ SPACE LAB</div><div class="loading-track"><span id="loading-bar"></span></div><p id="loading-text">INITIALISING COSMIC ENVIRONMENT…</p></div>
+    <div class="modal-backdrop" id="help-modal"><div class="help-modal glass"><button class="mini-close modal-close">×</button><span class="eyebrow">FLIGHT MANUAL</span><h2>Welcome to SPACE LAB</h2><p>Explore a scale-compressed 3D model of our Solar System, inspect astronomical objects and run clearly labelled educational physics estimates.</p><ul><li><b>Navigate:</b> drag to orbit, scroll to zoom, right-drag to pan.</li><li><b>Select:</b> click a planet or choose it from the object directory.</li><li><b>Experiment:</b> use the Space Physics Laboratory drawer.</li><li><b>Scientific status:</b> orbital sizes and speeds are compressed for navigation. Black-hole rendering is a visual approximation, not a full general-relativistic ray tracer.</li></ul><button class="primary-button modal-close">BEGIN EXPLORATION</button></div></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
